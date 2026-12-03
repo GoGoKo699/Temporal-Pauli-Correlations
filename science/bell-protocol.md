@@ -2,7 +2,7 @@
 
 The [model](model.md) offers a single-qubit forward Pauli slot. With a clean reference, initialize both qubits in $`\lvert00\rangle`$, apply a Hadamard to the signal and a CNOT from signal to reference, and send the signal through the slot. Apply the inverse preparation circuit and measure both qubits in the computational basis. Reset both qubits before the next slot.
 
-The four possible joint outputs before the inverse circuit are $`(P_x\otimes I)\lvert\Phi^+\rangle`$. Their overlap matrix is $`\operatorname{tr}(P_x^\dagger P_{x'})/2=\mathbf 1_{x=x'}`$. Thus one slot returns its exact Pauli label. The inverse circuit returns $`(0,0),(0,1),(1,1),(1,0)`$ for $`I,X,Y,Z`$, respectively, with the signal bit listed first. Phases do not affect this readout.
+The four possible joint outputs before the inverse circuit are $`(P_x\otimes I)\lvert\Phi^+\rangle`$. Their overlap matrix is $`\mathrm{tr}(P_x^\dagger P_{x'})/2=\mathbf 1_{x=x'}`$. Thus one slot returns its exact Pauli label. The inverse circuit returns $`(0,0),(0,1),(1,1),(1,0)`$ for $`I,X,Y,Z`$, respectively, with the signal bit listed first. Phases do not affect this readout.
 
 ## Decision from the record
 

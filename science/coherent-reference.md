@@ -7,7 +7,7 @@ The [noise threshold](noisy-reference.md) also holds if both qubits may stay coh
 For a positive $`\rho`$ and a supported Hermitian signed operator $`X`$, use the quadratic form
 
 ```math
-J_\rho(X)=\sup_{H=H^\dagger}\{2\operatorname{tr}(HX)-\operatorname{tr}(\rho H^2)\}.
+J_\rho(X)=\sup_{H=H^\dagger}\{2\mathrm{tr}(HX)-\mathrm{tr}(\rho H^2)\}.
 ```
 
 This equals the SLD spectral expression in the local argument. Under a quantum instrument the sum over its output branches is bounded by the input form. To see this, apply the variational expression to the flagged direct sum and use the Kadison inequality for the unital adjoint of the instrument. For a terminal classical record the form is the sum of squared signed outcome weights divided by null weights.
@@ -26,17 +26,17 @@ O=\sum_a\sigma_a\otimes\mathcal E^*(H_a),\quad
 G=I\otimes\sum_a\mathcal E^*(H_a^2).
 ```
 
-Indeed the summed dual expression is the supremum of $`2\operatorname{tr}(XO)-\operatorname{tr}(\rho G)`$, which is bounded by the supremum over all Hermitian $`O`$ with the penalty $`\operatorname{tr}(\rho O^2)/C`$.
+Indeed the summed dual expression is the supremum of $`2\mathrm{tr}(XO)-\mathrm{tr}(\rho G)`$, which is bounded by the supremum over all Hermitian $`O`$ with the penalty $`\mathrm{tr}(\rho O^2)/C`$.
 
 ## Bounding the dual operators
 
-Take an arbitrary normalized joint state with reference Bloch vector $`r`$. Put $`T=\operatorname{diag}(\lambda_X,\lambda_Y,\lambda_Z)`$, let $`b_a^{\mathsf T}`$ be the $`a`$th row of a real matrix $`B`$, and put $`Q=BT`$. For the centered operator
+Take an arbitrary normalized joint state with reference Bloch vector $`r`$. Put $`T=\mathrm{diag}(\lambda_X,\lambda_Y,\lambda_Z)`$, let $`b_a^{\mathsf T}`$ be the $`a`$th row of a real matrix $`B`$, and put $`Q=BT`$. For the centered operator
 
 ```math
 A=\sum_a\sigma_a\otimes\bigl((Tb_a)\cdot\sigma-(Qr)_aI\bigr),
 ```
 
-we claim $`\langle A^2\rangle\le\Lambda_2(\|B\|_F^2-|Qr|^2)`$. For invertible $`T`$, perform a signed singular-value decomposition $`Q=V\operatorname{diag}(s_i)U^{\mathsf T}`$ with proper rotations. Express the reference vector in the rotated basis and use $`w_i=([U^{\mathsf T}T^{-2}U]_{ii})^{-1}`$. Then $`\|B\|_F^2=\sum_i s_i^2/w_i`$, $`|Qr|^2=\sum_i s_i^2r_i^2`$, and $`0<w_i\le1`$. Cauchy–Schwarz gives $`\sum_i w_i\le\operatorname{tr}(T^2)=\Lambda_2`$.
+we claim $`\langle A^2\rangle\le\Lambda_2(\|B\|_F^2-|Qr|^2)`$. For invertible $`T`$, perform a signed singular-value decomposition $`Q=V\mathrm{diag}(s_i)U^{\mathsf T}`$ with proper rotations. Express the reference vector in the rotated basis and use $`w_i=([U^{\mathsf T}T^{-2}U]_{ii})^{-1}`$. Then $`\|B\|_F^2=\sum_i s_i^2/w_i`$, $`|Qr|^2=\sum_i s_i^2r_i^2`$, and $`0<w_i\le1`$. Cauchy–Schwarz gives $`\sum_i w_i\le\mathrm{tr}(T^2)=\Lambda_2`$.
 
 Multiplying the Pauli factors shows that $`\langle A^2\rangle`$ has diagonal contribution $`\sum_i s_i^2(1-r_i^2)`$. Each off-diagonal pair contributes $`-2s_i s_j\langle\sigma_\ell\otimes\sigma_\ell\rangle`$, where $`\ell`$ is the remaining axis. The correlation observable and the two reference axes $`i,j`$ are mutually anticommuting and square to identity. Thus the magnitude of the correlation is at most $`\sqrt{1-r_i^2-r_j^2}\le\sqrt{(1-r_i^2)(1-r_j^2)}`$. Consequently
 

@@ -13,11 +13,11 @@ If $`C=1`$, the Pauli-arm test matches the lower order. The exponential base imp
 
 ## The optimal local squared-score sum
 
-For input $`\rho_{SR}`$, write $`R=\mathcal N(\operatorname{Tr}_S\rho_{SR})`$ and $`T_a=\mathcal N(\operatorname{Tr}_S[(\sigma_a\otimes I)\rho_{SR}])`$ on the surviving branch. The null output is $`Q_0=I/2\otimes R`$. The signed derivative for one local character is $`\Delta_a=\sigma_a/2\otimes T_a`$. For a measurement effect $`E_y`$, the transcript score is $`\ell_a(y)=\operatorname{Tr}(E_y\Delta_a)/\operatorname{Tr}(E_yQ_0)`$ on outcomes of positive null mass. It is the null conditional mean of $`\chi_a`$, so $`|\ell_a|\le1`$ and $`\mathbb E_0\ell_a=0`$.
+For input $`\rho_{SR}`$, write $`R=\mathcal N(\mathrm{Tr}_S\rho_{SR})`$ and $`T_a=\mathcal N(\mathrm{Tr}_S[(\sigma_a\otimes I)\rho_{SR}])`$ on the surviving branch. The null output is $`Q_0=I/2\otimes R`$. The signed derivative for one local character is $`\Delta_a=\sigma_a/2\otimes T_a`$. For a measurement effect $`E_y`$, the transcript score is $`\ell_a(y)=\mathrm{Tr}(E_y\Delta_a)/\mathrm{Tr}(E_yQ_0)`$ on outcomes of positive null mass. It is the null conditional mean of $`\chi_a`$, so $`|\ell_a|\le1`$ and $`\mathbb E_0\ell_a=0`$.
 
 The squared-score sum for any fixed measurement is convex in the probe state by the quadratic-over-linear formula. To bound it, take a pure probe with squared Schmidt imbalance $`x`$. Its reference Schmidt axis is $`n`$, and $`e_1,e_2`$ are perpendicular orthonormal reference axes. Before reference noise, the three operators $`T_a`$ in compatible Schmidt bases have Bloch parts $`\sqrt{1-x}\,e_1`$, $`-\sqrt{1-x}\,e_2`$, and $`n`$, and only the third operator has an identity part of size $`\sqrt x`$, in the convention $`(bI+w\cdot\sigma)/2`$. The sign for the second axis comes from transposing $`Y`$. The sum of the three symmetric-logarithmic-derivative (SLD) Fisher informations is independent of the choice of signal axes, since the Fisher information is a quadratic form in the derivative.
 
-Let $`T=\operatorname{diag}(\lambda_X,\lambda_Y,\lambda_Z)`$, $`l=|Tn|^2`$, $`u=Tn/\sqrt l`$ for $`l>0`$, and $`J=u^{\mathsf T}TT^{\mathsf T}u\le1`$. For a derivative $`\sigma_a\otimes(bI+w\cdot\sigma)/4`$, the SLD Fisher information obtained from the spectral formula $`\sum_{i,j}2|\Delta_{ij}|^2/(p_i+p_j)`$ is
+Let $`T=\mathrm{diag}(\lambda_X,\lambda_Y,\lambda_Z)`$, $`l=|Tn|^2`$, $`u=Tn/\sqrt l`$ for $`l>0`$, and $`J=u^{\mathsf T}TT^{\mathsf T}u\le1`$. For a derivative $`\sigma_a\otimes(bI+w\cdot\sigma)/4`$, the SLD Fisher information obtained from the spectral formula $`\sum_{i,j}2|\Delta_{ij}|^2/(p_i+p_j)`$ is
 
 ```math
 |w_{\perp}|^2+\frac{b^2+w_{\parallel}^2-2b\sqrt{xl}\,w_{\parallel}}{1-xl}.
@@ -30,7 +30,7 @@ Here the components are taken relative to $`u`$, and $`Q_0`$ has reference Bloch
 \le (1-x)\Lambda_2+x.
 ```
 
-When $`l=0`$ use $`lJ=0`$. The point $`xl=1`$ is a product probe, so the information sum is at most one. The classical Fisher information of any measurement is bounded by its SLD value. Indeed, write the derivative as $`(Q_0 L+LQ_0)/2`$ and apply Cauchy–Schwarz to each $`\operatorname{Re}\operatorname{Tr}(E_yLQ_0)`$ before summing. On erasure the squared Bloch length of the surviving signal is $`x`$, which bounds that branch's information sum. Combining the flags gives $`(1-q)(1-x)\Lambda_2+x\le C`$.
+When $`l=0`$ use $`lJ=0`$. The point $`xl=1`$ is a product probe, so the information sum is at most one. The classical Fisher information of any measurement is bounded by its SLD value. Indeed, write the derivative as $`(Q_0 L+LQ_0)/2`$ and apply Cauchy–Schwarz to each $`\mathrm{Re}\mathrm{Tr}(E_yLQ_0)`$ before summing. On erasure the squared Bloch length of the surviving signal is $`x`$, which bounds that branch's information sum. Combining the flags gives $`(1-q)(1-x)\Lambda_2+x\le C`$.
 
 A Pauli eigenstate and measurement attain sum one. With a Bell probe and Bell measurement, the signal Pauli is composed with the reference error in the observed label. Its character score on a surviving branch is multiplied by $`\lambda_a`$, and on erasure the score is zero. This attains sum $`(1-q)\Lambda_2`$. Thus the one-slot upper bound $`C`$ is exact.
 

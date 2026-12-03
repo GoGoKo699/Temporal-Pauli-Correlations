@@ -2,7 +2,7 @@
 
 For comparison, apply the same latent Pauli word in parallel on a single fresh $`k`$-qubit probe per block. The experiment may use arbitrary entangling preparation and joint readout within the block, and adapt later settings through the classical record. There is no reference outside this register and the register is read or discarded between blocks.
 
-Let $`P_s=\bigotimes_j\sigma_{s_j}`$ and $`d=2^k`$. The null output on input $`\rho`$ is $`I/d`$. The signed part is $`\varepsilon\,\operatorname{tr}(P_s\rho)P_s/d`$. For an outcome of effect $`E`$, the score is $`\operatorname{tr}(P_s\rho)\operatorname{tr}(EP_s)/\operatorname{tr}(E)`$. Its squared sum over full-weight words is at most $`d-1`$ by positivity of the effect and the Pauli purity identity $`\sum_{P\ne I}|\operatorname{tr}(P\rho)|^2=d\operatorname{tr}(\rho^2)-1`$. The reverse-relative-entropy argument on the complete classical record yields
+Let $`P_s=\bigotimes_j\sigma_{s_j}`$ and $`d=2^k`$. The null output on input $`\rho`$ is $`I/d`$. The signed part is $`\varepsilon\,\mathrm{tr}(P_s\rho)P_s/d`$. For an outcome of effect $`E`$, the score is $`\mathrm{tr}(P_s\rho)\mathrm{tr}(EP_s)/\mathrm{tr}(E)`$. Its squared sum over full-weight words is at most $`d-1`$ by positivity of the effect and the Pauli purity identity $`\sum_{P\ne I}|\mathrm{tr}(P\rho)|^2=d\mathrm{tr}(\rho^2)-1`$. The reverse-relative-entropy argument on the complete classical record yields
 
 ```math
 N=\Omega\!\left(\frac{(3/2)^k}{\varepsilon^2}\right).

@@ -7,30 +7,30 @@ In the [temporal Pauli test](model.md), put $`M=3^k`$. With one transit qubit an
 Under a uniform error the slot map is $`\mathcal D`$. Inserting the commutation character for axis $`a`$ gives $`\mathcal F_a`$. By orthogonality on the Pauli basis,
 
 ```math
-\mathcal D(A)=\frac{\operatorname{tr}(A)}2 I,\qquad
-\mathcal F_a(A)=\frac{\operatorname{tr}(\sigma_aA)}2\sigma_a.
+\mathcal D(A)=\frac{\mathrm{tr}(A)}2 I,\qquad
+\mathcal F_a(A)=\frac{\mathrm{tr}(\sigma_aA)}2\sigma_a.
 ```
 
 Fix the classical history $`h`$ just before the first slot and a within-block outcome transcript $`y`$. The transcript fixes the map $`\mathcal M_j`$ after slot $`j`$. Include all intervening controls and records before the next slot. The map after slot $`k`$ extends to just before the first slot of the next block, or to the final decision measurement if this is the last block. Each branch is completely positive. Private random choices may be included in the history. For general outcome spaces, use the densities with respect to the instrument's outcome measure on $`I/2`$. Positivity in finite dimension makes every operator entry absolutely continuous with respect to that measure.
 
-The null probability or density of $`y`$ is the product of $`\operatorname{tr}\mathcal M_j(I)/2`$. If a factor vanishes, positivity forces the outcome map to vanish on that branch, also under any alternative. Expanding the tilted block law as the uniform term and one product of signed maps gives
+The null probability or density of $`y`$ is the product of $`\mathrm{tr}\mathcal M_j(I)/2`$. If a factor vanishes, positivity forces the outcome map to vanish on that branch, also under any alternative. Expanding the tilted block law as the uniform term and one product of signed maps gives
 
 ```math
 \frac{\Pr_s(y\mid h)}{\Pr_0(y\mid h)}=1+\varepsilon L_s,\qquad
 L_s=r^{(s,h)}_{s_1}\left(\prod_{j=1}^{k-1}T^{(j)}_{s_j,s_{j+1}}\right)m_{s_k}.
 ```
 
-Here $`r^{(s,h)}_a=\operatorname{tr}(\sigma_a\rho_{s,h})`$ is the incoming Bloch coordinate, which may depend on $`s`$ when the signal remains coherent across blocks. The uniform term removes this state dependence at the first slot. The other factors are fixed by the transcript:
+Here $`r^{(s,h)}_a=\mathrm{tr}(\sigma_a\rho_{s,h})`$ is the incoming Bloch coordinate, which may depend on $`s`$ when the signal remains coherent across blocks. The uniform term removes this state dependence at the first slot. The other factors are fixed by the transcript:
 
 ```math
 T^{(j)}_{ab}=
-\frac{\operatorname{tr}[\sigma_b\mathcal M_j(\sigma_a)]}
-     {\operatorname{tr}\mathcal M_j(I)},\qquad
-m_a=\frac{\operatorname{tr}\mathcal M_k(\sigma_a)}
-           {\operatorname{tr}\mathcal M_k(I)}.
+\frac{\mathrm{tr}[\sigma_b\mathcal M_j(\sigma_a)]}
+     {\mathrm{tr}\mathcal M_j(I)},\qquad
+m_a=\frac{\mathrm{tr}\mathcal M_k(\sigma_a)}
+           {\mathrm{tr}\mathcal M_k(I)}.
 ```
 
-The positivity of $`\mathcal M(I\pm\sigma_a)`$ implies $`\|\mathcal M(\sigma_a)\|_1\le\operatorname{tr}\mathcal M(I)`$. A Hermitian qubit operator's vector of Pauli traces has length at most its trace norm. Thus each row satisfies $`\sum_b |T^{(j)}_{ab}|^2\le1`$, and $`|m_a|\le1`$. Backwards summation over squared suffix factors is bounded by one for each fixed first axis. Consequently $`\sum_s L_s^2\le3`$ even when each alternative has its own incoming state. If the state is common, using its squared Bloch length in the first factor improves three to one. Preparing and measuring a prescribed Pauli at each slot saturates the common-state bound: only the prescribed word has nonzero score.
+The positivity of $`\mathcal M(I\pm\sigma_a)`$ implies $`\|\mathcal M(\sigma_a)\|_1\le\mathrm{tr}\mathcal M(I)`$. A Hermitian qubit operator's vector of Pauli traces has length at most its trace norm. Thus each row satisfies $`\sum_b |T^{(j)}_{ab}|^2\le1`$, and $`|m_a|\le1`$. Backwards summation over squared suffix factors is bounded by one for each fixed first axis. Consequently $`\sum_s L_s^2\le3`$ even when each alternative has its own incoming state. If the state is common, using its squared Bloch length in the first factor improves three to one. Preparing and measuring a prescribed Pauli at each slot saturates the common-state bound: only the prescribed word has nonzero score.
 
 ## Adaptive minimax lower bound
 

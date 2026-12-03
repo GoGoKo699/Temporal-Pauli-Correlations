@@ -11,7 +11,7 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information***,
 | Pauli conjugation | [Section 4.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.4.pdf) | Theorem 4.14 relates Weyl conjugations to operator eigenvalues by the discrete Fourier transform. |
 | Adaptive records and testing | [Sections 1.2.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf), [3.1.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf), and [5.1.1–5.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf) | Condition on the complete record. Use relative entropy and Theorem 5.15 to bound distance between decision laws. |
 
-In the qubit specialization, the discrete Weyl operators are $`I,X,Y,Z`$ up to phase. The oracle acts on Watrous's first register only. An outcome map has trace $`\operatorname{tr}\mathcal M_y(\rho)`$, and its normalized output is the state available for the next slot. Convert the book's base-two relative entropy to the nats used here by multiplying by $`\ln2`$.
+In the qubit specialization, the discrete Weyl operators are $`I,X,Y,Z`$ up to phase. The oracle acts on Watrous's first register only. An outcome map has trace $`\mathrm{tr}\mathcal M_y(\rho)`$, and its normalized output is the state available for the next slot. Convert the book's base-two relative entropy to the nats used here by multiplying by $`\ln2`$.
 
 ## Two slots
 
