@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SCIENCE: f841b08060570501636de30b338b32c0c535b97b
+      SCIENCE: ee175905f7e6d8a4495e34116676a007af29cb68
     steps:
       - name: Check out the pinned science
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
