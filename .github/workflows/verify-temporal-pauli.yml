@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SCIENCE: fbce3f8aac89b2689320c7fb5bdc62f3a851d0d9
+      SCIENCE: e3d2b146f83dd7122eb3439b13109073b0c7d29e
     steps:
       - name: Check out the pinned science
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -21,23 +21,86 @@ jobs:
       - name: Check out the pinned public capture helper set
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: GoGoKo699/Quantum-Unraveling-Cost
-          ref: be43a1f166c670fc15e6b866dc131598a2eb31e0
+          repository: GoGoKo699/Quantum-Mixing-Depth
+          ref: c74c6de02cb93709390ebe0d5bcca675d8290d0a
           path: capture-tools
           persist-credentials: false
       - name: Install the pinned capture runtime
         run: |
           npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
           node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
-      - name: Probe actual GitHub mathematics at both widths
+      - name: Run Python scientific verification
+        run: python3 science-source/verification/verify.py
+      - name: Check every hosted expression at both widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node capture-tools/verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/science-source" --repository "$GITHUB_REPOSITORY" --revision "$SCIENCE" --page science/model.md --output "$RUNNER_TEMP/hosted-probe"
-      - name: Retain screenshots and probe report
+          helper=capture-tools/verification/hosted_math/capture_hosted_math.cjs
+          node "$helper" --root "$GITHUB_WORKSPACE/science-source" --repository "$GITHUB_REPOSITORY" --revision "$SCIENCE" --output "$RUNNER_TEMP/hosted" || {
+            status=$?
+            if test -f "$RUNNER_TEMP/hosted/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$RUNNER_TEMP/hosted/hosted-report.json"; then
+              node "$helper" --root "$GITHUB_WORKSPACE/science-source" --repository "$GITHUB_REPOSITORY" --revision "$SCIENCE" --output "$RUNNER_TEMP/retry" --resume-from "$RUNNER_TEMP/hosted"
+            else
+              exit "$status"
+            fi
+          }
+      - name: Retain the source-bound capture evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: representative-hosted-math
-          path: ${{ runner.temp }}/hosted-probe
+          name: hosted-math-${{ env.SCIENCE }}
+          path: |
+            ${{ runner.temp }}/hosted
+            ${{ runner.temp }}/retry
           if-no-files-found: warn
           retention-days: 14
+      - name: Export review crops of the actual screenshots
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node <<'JS'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { chromium } = require('playwright');
+          (async () => {
+            const retry = path.join(process.env.RUNNER_TEMP, 'retry');
+            const root = fs.existsSync(path.join(retry, 'hosted-report.json'))
+              ? retry : path.join(process.env.RUNNER_TEMP, 'hosted');
+            const report = JSON.parse(fs.readFileSync(path.join(root, 'hosted-report.json')));
+            console.log('REVIEW_REPORT ' + JSON.stringify({
+              required_pages: report.required_pages, viewports: report.viewports,
+              failures: report.failures, source: report.source, status: report.status
+            }));
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            for (const descriptor of report.artifacts.filter(item => item.kind === 'screenshot')) {
+              const filename = descriptor.path;
+              const source = fs.readFileSync(path.join(root, filename)).toString('base64');
+              const crop = await page.evaluate(async (encoded) => {
+                const image = new Image();
+                image.src = 'data:image/png;base64,' + encoded;
+                await image.decode();
+                const offset = image.width > 1000 ? Math.floor((image.width - 960) / 2) : 0;
+                const width = image.width - 2 * offset;
+                const canvas = document.createElement('canvas');
+                canvas.width = 540;
+                canvas.height = 790;
+                const context = canvas.getContext('2d');
+                context.fillStyle = 'white';
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                const firstHeight = Math.min(image.height, 750);
+                context.drawImage(image, offset, 0, width, firstHeight, 0, 0, 540, 440);
+                if (firstHeight < image.height) {
+                  const detail = Math.min(620, image.height - firstHeight);
+                  const detailTop = Math.min(Math.floor(image.height / 2), image.height - detail);
+                  context.drawImage(image, offset, detailTop, width, detail, 0, 445, 540, 345);
+                }
+                return { encoded: canvas.toDataURL('image/jpeg', 0.43).split(',')[1],
+                  width: image.width, height: image.height };
+              }, source);
+              const chunks = crop.encoded.match(/.{1,12000}/g);
+              for (const [index, chunk] of chunks.entries())
+                console.log('REVIEW_IMAGE ' + filename + ' ' + index + '/' + chunks.length
+                    + ' ' + crop.width + 'x' + crop.height + ' ' + chunk);
+            }
+            await browser.close();
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
