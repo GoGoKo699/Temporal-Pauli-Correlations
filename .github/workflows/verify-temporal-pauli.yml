@@ -54,6 +54,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Export review crops of the actual screenshots
+        if: always()
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           node <<'JS'
@@ -69,6 +70,7 @@ jobs:
               required_pages: report.required_pages, viewports: report.viewports,
               failures: report.failures, source: report.source, status: report.status
             }));
+            if (report.status !== 'pass') return;
             const browser = await chromium.launch({ headless: true });
             const page = await browser.newPage();
             for (const descriptor of report.artifacts.filter(item => item.kind === 'screenshot')) {
