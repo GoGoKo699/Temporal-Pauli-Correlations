@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SCIENCE: e3d2b146f83dd7122eb3439b13109073b0c7d29e
+      SCIENCE: f841b08060570501636de30b338b32c0c535b97b
     steps:
       - name: Check out the pinned science
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -67,8 +67,8 @@ jobs:
               ? retry : path.join(process.env.RUNNER_TEMP, 'hosted');
             const report = JSON.parse(fs.readFileSync(path.join(root, 'hosted-report.json')));
             console.log('REVIEW_REPORT ' + JSON.stringify({
-              required_pages: report.required_pages, viewports: report.viewports,
-              failures: report.failures, source: report.source, status: report.status
+              required_pages: report.required_pages, viewports: report.viewports.map(v => ({ width:v.width, height:v.height, status:v.status, structural_matches:v.structural_matches, boundaries:v.boundaries.map(b => [b.path,b.source_expressions,b.captured_hosts]) })),
+              failures: report.failures, repository:report.repository, revision:report.revision, source_tree:report.source_tree, status: report.status
             }));
             if (report.status !== 'pass') return;
             const browser = await chromium.launch({ headless: true });
