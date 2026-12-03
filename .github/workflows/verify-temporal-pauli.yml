@@ -1,0 +1,43 @@
+name: Verify temporal Pauli source
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SCIENCE: fbce3f8aac89b2689320c7fb5bdc62f3a851d0d9
+    steps:
+      - name: Check out the pinned science
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SCIENCE }}
+          path: science-source
+          persist-credentials: false
+      - name: Check out the pinned public capture helper set
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: GoGoKo699/Quantum-Unraveling-Cost
+          ref: be43a1f166c670fc15e6b866dc131598a2eb31e0
+          path: capture-tools
+          persist-credentials: false
+      - name: Install the pinned capture runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Probe actual GitHub mathematics at both widths
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node capture-tools/verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/science-source" --repository "$GITHUB_REPOSITORY" --revision "$SCIENCE" --page science/model.md --output "$RUNNER_TEMP/hosted-probe"
+      - name: Retain screenshots and probe report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: representative-hosted-math
+          path: ${{ runner.temp }}/hosted-probe
+          if-no-files-found: warn
+          retention-days: 14
