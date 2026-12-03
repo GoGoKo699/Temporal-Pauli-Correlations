@@ -1,0 +1,19 @@
+# Temporal Pauli Correlations
+
+> Minimax detection of an unknown full-weight Pauli correlation from serial noise slots. The clean-reference protocol reads and resets one spare qubit after each slot.
+
+## Scientific routes
+
+- [Model and observation interfaces](science/model.md): latent distribution, contrast, fixed word, hypothesis test, and resource accounting.
+- [Serial lower and upper bounds](science/serial-bound.md): conditional completely positive maps, pointwise transfer budget, reverse relative entropy, and capped sequential search.
+- [Bell circuit and full-data optimum](science/bell-protocol.md): reset-local circuit, chi-square lower bound, and classical decoding boundary.
+- [Parallel access](science/parallel-access.md): fresh joint probes and the GHZ exponential benchmark.
+- [Noisy reference](science/noisy-reference.md): SLD calculation, flagged loss and randomized Bell frames.
+- [Coherent control within one block](science/coherent-reference.md): operator contraction proof for two live qubits within a fresh block.
+- [Related work](references/RELATED_WORK.md): Pauli learning, temporal correlators, process tomography and noisy quantum memory.
+
+## Study and reproduce
+
+- [Watrous bridge](learning/WATROUS_BRIDGE.md)
+- [Thirty milestones](learning/MILESTONES.md)
+- [Verification command and scope](verification/README.md)
