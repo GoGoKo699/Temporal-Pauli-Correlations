@@ -36,7 +36,7 @@ Take an arbitrary normalized joint state with reference Bloch vector $`r`$. Put 
 A=\sum_a\sigma_a\otimes\bigl((Tb_a)\cdot\sigma-(Qr)_aI\bigr),
 ```
 
-we claim $`\langle A^2\rangle\le\Lambda_2(\|B\|_F^2-|Qr|^2)`$. For invertible $`T`$, perform a signed singular-value decomposition $`Q=V\mathrm{diag}(s_i)U^{\mathsf T}`$ with proper rotations. Express the reference vector in the rotated basis and use $`w_i=([U^{\mathsf T}T^{-2}U]_{ii})^{-1}`$. Then $`\|B\|_F^2=\sum_i s_i^2/w_i`$, $`|Qr|^2=\sum_i s_i^2r_i^2`$, and $`0<w_i\le1`$. Cauchy–Schwarz gives $`\sum_i w_i\le\mathrm{tr}(T^2)=\Lambda_2`$.
+we claim $`\langle A^2\rangle\le\Lambda_2(\|B\|_F^2-|Qr|^2)`$. For invertible $`T`$, perform a signed singular-value decomposition $`Q=V\mathrm{diag}(s_i)U^{\mathsf T}`$ with proper rotations. Express the reference vector in the rotated basis and use $`w_i=([U^{\mathsf T}T^{-2}U]_{ii})^{-1}`$. Then $`\|B\|_F^2=\sum_i s_i^2/w_i`$, $`|Qr|^2=\sum_i s_i^2r_i^2`$, and $`0\lt w_i\le1`$. Cauchy–Schwarz gives $`\sum_i w_i\le\mathrm{tr}(T^2)=\Lambda_2`$.
 
 Multiplying the Pauli factors shows that $`\langle A^2\rangle`$ has diagonal contribution $`\sum_i s_i^2(1-r_i^2)`$. Each off-diagonal pair contributes $`-2s_i s_j\langle\sigma_\ell\otimes\sigma_\ell\rangle`$, where $`\ell`$ is the remaining axis. The correlation observable and the two reference axes $`i,j`$ are mutually anticommuting and square to identity. Thus the magnitude of the correlation is at most $`\sqrt{1-r_i^2-r_j^2}\le\sqrt{(1-r_i^2)(1-r_j^2)}`$. Consequently
 
